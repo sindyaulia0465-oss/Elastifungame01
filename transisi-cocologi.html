@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elastifun - Transisi Mode Mandiri</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(
+          rgba(10, 25, 60, 0.95),
+          rgba(5, 15, 40, 0.98)
+        );
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .transition-card {
+        background: rgba(14, 34, 71, 0.95);
+        max-width: 500px;
+        width: 100%;
+        padding: 40px 30px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border: 2px solid #ffc94a;
+      }
+      .icon-banner {
+        font-size: 50px;
+        margin-bottom: 20px;
+        animation: pulse 2s infinite;
+      }
+      h2 {
+        color: #ffc94a;
+        margin-bottom: 15px;
+        font-size: 24px;
+      }
+      p {
+        color: #ccc;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+      }
+      .info-box {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        border-left: 4px solid #007bff;
+        text-align: left;
+      }
+      .info-box div {
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+      .start-btn {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 15px 35px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 100%;
+        transition: 0.2s;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+      }
+      .start-btn:hover {
+        background: #218838;
+        transform: translateY(-2px);
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="transition-card">
+      <div class="icon-banner">⚔️</div>
+      <h2>MODE INDIVIDU DIMULAI!</h2>
+      <p>
+        Kerja sama kelompok di game Domino telah selesai. Sekarang, saatnya
+        menunjukkan kemampuanmu yang sebenarnya di
+        <b>Game Cocologi Elastisitas</b>!
+      </p>
+
+      <div class="info-box">
+        <div>
+          👤 <b>Nama Pemain:</b>
+          <span id="playerNama" style="color: #ffc94a">-</span>
+        </div>
+        <div>👥 <b>Eks-Kelompok:</b> <span id="playerKelompok">-</span></div>
+        <div>
+          🏅 <b>Skor Kelompok Sebelumnya:</b>
+          <span id="playerSkorDomino" style="color: #28a745; font-weight: bold"
+            >0</span
+          >
+        </div>
+      </div>
+
+      <button class="start-btn" onclick="mulaiCocologiIndividu()">
+        Mulai Ujian Cocologi ➔
+      </button>
+    </div>
+
+    <script>
+      // Mengambil data siswa dan nilai kelompok dari game sebelumnya
+      const namaSiswaMandiri =
+        localStorage.getItem("namaSiswa") || "Siswa Mula";
+      const namaKelompokLama =
+        localStorage.getItem("namaKelompok") || "Tanpa Kelompok";
+      const skorDominoLama = localStorage.getItem("skorDomino") || "0";
+
+      // Tampilkan data ke layar transisi
+      document.getElementById("playerNama").innerText = namaSiswaMandiri;
+      document.getElementById("playerKelompok").innerText = namaKelompokLama;
+      document.getElementById("playerSkorDomino").innerText =
+        skorDominoLama + " Poin";
+
+      function mulaiCocologiIndividu() {
+        // Bersihkan status login kelompok/room lama agar tidak bentrok
+        localStorage.removeItem("pinRoomActive");
+        localStorage.removeItem("peranUser");
+
+        // Mengarahkan ke file game cocologi utama milikmu
+        window.location.href = "gamecocologi.html";
+      }
+    </script>
+  </body>
+</html>
